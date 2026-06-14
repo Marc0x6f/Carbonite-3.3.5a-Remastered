@@ -2338,7 +2338,7 @@ if self.MMO1 then
 self.MMOF[c]=0
 self.MMAF[c]=1
 end
-elseif doc.MMF1 then
+elseif doc.MMF1 and not (strfind(nam,"BuffButton") or strfind(nam,"DebuffButton") or strfind(nam,"TempEnchant") or strfind(nam,"TemporaryEnchant") or strfind(nam,"BuffFrame") or strfind(nam,"ConsolidatedBuffs")) then
 self.MMOF[c]=0
 tinsert(doc.MMF1,c)
 if c:GetNumChildren()>0 then
@@ -25000,9 +25000,14 @@ f=EnumerateFrames(f)
 end
 for f in pairs(fou) do
 if not map.MMOF[f] then
+local fn=f:GetName() or ""
+if strfind(fn,"BuffButton") or strfind(fn,"DebuffButton") or strfind(fn,"TempEnchant") or strfind(fn,"TemporaryEnchant") or strfind(fn,"BuffFrame") or strfind(fn,"ConsolidatedBuffs") then
+-- skip player buff/debuff/weapon-enchant frames so they aren't docked as minimap buttons
+else
 map.MMOF[f]=0
 tinsert(self.MMF1,f)
 f:SetParent(win2)
+end
 end
 end
 map.Win1:Show(map.StS)
